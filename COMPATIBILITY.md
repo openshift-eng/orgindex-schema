@@ -2,7 +2,7 @@
 
 `orgindex-schema` carries two version numbers with different jobs:
 
-- **`SCHEMA_VERSION`** (`orgindex_schema.version`, currently `0.1.0`): the version
+- **`SCHEMA_VERSION`** (`orgindex_schema.version`, currently `0.1.1`): the version
   of the on-disk index *contract*. The producer embeds it in
   `metadata.schema_version`; consumers check it at load time. This document
   governs this number.

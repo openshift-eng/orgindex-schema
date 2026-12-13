@@ -1,0 +1,51 @@
+{
+  "metadata": {"schema_version": "0.1.1", "pii_free": false},
+  "lookups": {
+    "employees": {
+      "example-owner": {"uid": "example-owner", "rhat_geo": "EMEA", "timezone": "Europe/Dublin"},
+      "example-backup": {"uid": "example-backup", "rhat_geo": "APAC", "timezone": "Asia/Tokyo"}
+    }
+  },
+  "indexes": {
+    "coverage": {
+      "version": 1,
+      "teams": [
+        {
+          "path": "c/product.yaml",
+          "name": "Product Management",
+          "source": "https://example.org/org/product.yaml",
+          "managers": ["product-lead"],
+          "reviewed": null,
+          "entries": [
+            {
+              "area": "Kubernetes networking",
+              "type": "technology",
+              "aliases": ["Gateway API"],
+              "notes": null,
+              "ends_on": null,
+              "team": "c/networking.yaml"
+            }
+          ]
+        },
+        {
+          "path": "c/networking.yaml",
+          "name": "Networking PM",
+          "source": "https://example.org/org/networking.yaml",
+          "managers": ["networking-lead"],
+          "reviewed": "2026-03-20",
+          "entries": [
+            {
+              "area": "Kubernetes networking",
+              "type": "technology",
+              "aliases": ["Gateway API"],
+              "notes": "Product questions about ingress and gateways.",
+              "ends_on": "2026-06-30",
+              "owner": "example-owner",
+              "backup": "example-backup"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -58,4 +58,7 @@ def conformance_problems(data: dict[str, Any]) -> list[str]:
         model = ComprehensiveIndexModel.model_validate(data)
     except ValidationError as exc:
         return [f"{'.'.join(str(p) for p in err['loc'])}: {err['msg']}" for err in exc.errors()]
-    return [f"{path}: not part of the index schema" for path in _unmodeled_field_paths(model.model_dump(), data)]
+    problems = [f"{path}: not part of the index schema" for path in _unmodeled_field_paths(model.model_dump(), data)]
+    if model.metadata.pii_free and model.indexes.coverage is not None:
+        problems.append("indexes.coverage: ownership data must be omitted from PII-free indexes")
+    return problems

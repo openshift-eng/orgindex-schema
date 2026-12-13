@@ -4,7 +4,11 @@
 shape the org-indexer writes and every consumer reads.
 """
 
-from pydantic import BaseModel, ConfigDict, Field
+from datetime import date
+from enum import StrEnum
+from typing import Annotated, Literal
+
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, WithJsonSchema, model_validator
 
 from .version import SCHEMA_VERSION
 
@@ -161,6 +165,7 @@ class EmployeeEntry(BaseModel):
     possible_github_ids: list[str] = Field(default_factory=list)
     manager_uid: str | None = None
     slack_uid: str | None = None
+    rhat_geo: str | None = None
     timezone: str | None = None
 
 
@@ -258,6 +263,74 @@ class ComponentOwner(BaseModel):
     ownership_types: list[str] = Field(default_factory=list)
 
 
+class CoverageType(StrEnum):
+    PRODUCT = "product"
+    TECHNOLOGY = "technology"
+    AREA = "area"
+    ACTIVITY = "activity"
+    CUSTOMER = "customer"
+
+
+def _iso_date(value: str) -> str:
+    """Keep the original JSON string for round-trip serialization."""
+    if date.fromisoformat(value).isoformat() != value:
+        raise ValueError("Expected a date in YYYY-MM-DD format")
+    return value
+
+
+_CoverageDate = Annotated[str, AfterValidator(_iso_date), Field(json_schema_extra={"format": "date"})]
+_CoverageName = Annotated[str, Field(min_length=1)]
+
+
+class _CoverageArea(BaseModel):
+    model_config = _CONFIG
+
+    area: _CoverageName
+    type: CoverageType
+    aliases: list[_CoverageName] = Field(default_factory=list)
+    notes: str | None = None
+    ends_on: _CoverageDate | None = Field(default=None, description="Last active day of the assignment, inclusive.")
+
+    @model_validator(mode="before")
+    @classmethod
+    def validate_routing_target(cls, value: object) -> object:
+        if isinstance(value, dict) and "team" in value and ("owner" in value or "backup" in value):
+            raise ValueError("A delegated assignment cannot also specify a person as owner or backup")
+        return value
+
+
+class PersonCoverage(_CoverageArea):
+    model_config = ConfigDict(json_schema_extra={"not": {"required": ["team"]}})
+
+    owner: _CoverageName
+    backup: _CoverageName | None = None
+
+
+class DelegatedCoverage(_CoverageArea):
+    model_config = ConfigDict(json_schema_extra={"not": {"anyOf": [{"required": ["owner"]}, {"required": ["backup"]}]}})
+
+    team: _CoverageName = Field(description="Org config path of the direct child handling this area.")
+
+
+class CoverageTeam(BaseModel):
+    model_config = _CONFIG
+
+    path: str
+    name: str
+    source: str
+    managers: list[str]
+    reviewed: _CoverageDate | None = Field(description="Verified review date for the current assignments, in UTC.")
+    entries: list[PersonCoverage | DelegatedCoverage]
+
+
+class CoverageIndex(BaseModel):
+    model_config = _CONFIG
+
+    # Pydantic 2.7 also emits a redundant singleton enum for Literal[1].
+    version: Annotated[Literal[1], WithJsonSchema({"type": "integer", "const": 1}, mode="serialization")] = 1
+    teams: list[CoverageTeam]
+
+
 class Indexes(BaseModel):
     """``jira`` maps ``project -> component -> [owner]`` with the literal key
     ``"_project_level"`` for project-level ownership; ``component_ownership`` maps
@@ -265,6 +338,9 @@ class Indexes(BaseModel):
 
     model_config = _CONFIG
 
+    coverage: CoverageIndex | None = Field(
+        default=None, description="Internal ownership coverage, omitted from PII-free indexes."
+    )
     membership: MembershipIndexInfo = Field(default_factory=MembershipIndexInfo)
     slack_id_mappings: SlackIdMappings = Field(default_factory=SlackIdMappings)
     github_id_mappings: GitHubIdMappings = Field(default_factory=GitHubIdMappings)

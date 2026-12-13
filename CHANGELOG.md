@@ -11,6 +11,9 @@ contract note the `SCHEMA_VERSION` transition and, for a major, link a migration
 ## [Unreleased]
 
 ### Added
+- Optional internal `indexes.coverage` with typed person-owned and delegated assignments,
+  manager contacts, source paths, and review dates. Employee lookups include optional
+  `rhat_geo` alongside `timezone`. Contract version `0.1.0` → `0.1.1`.
 - Release engineering: tag-driven publishing to PyPI via Trusted Publishing (OIDC),
   with build-provenance attestations; TestPyPI dry runs for pre-release tags.
 - Automated **breaking-change gate** (`scripts/schema_compat.py`, `make compat-check`)
