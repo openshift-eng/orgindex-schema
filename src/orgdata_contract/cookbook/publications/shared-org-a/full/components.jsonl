@@ -1,0 +1,8 @@
+{"dataset":"components","primitive_version":1,"registry_version":"0.2.0","status":{"component":"present","component.description":"present","component.kind":"present","component.name":"present","owns":"present","related_component":"present","related_component.types":"present"},"variant":"full"}
+{"attrs":{"description":"A component that no team owns.","kind":"system","name":"legacy-batch"},"id":"id:component-legacy-batch","type":"component"}
+{"attrs":{"description":"Owned by Alpha and Beta together.","kind":"system","name":"widget-api"},"id":"id:component-widget-api","type":"component"}
+{"attrs":{"description":"Owned by Gamma. Its input link to widget-api confers no ownership of widget-api.","kind":"system","name":"widget-ui"},"id":"id:component-widget-ui","type":"component"}
+["owns","id:team-alpha","id:component-widget-api"]
+["owns","id:team-beta","id:component-widget-api"]
+["owns","id:team-gamma","id:component-widget-ui"]
+["related_component","id:component-widget-ui","id:component-widget-api",{"types":["input"]}]

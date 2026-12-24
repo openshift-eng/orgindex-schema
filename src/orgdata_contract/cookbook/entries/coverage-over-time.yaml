@@ -1,0 +1,38 @@
+id: coverage-over-time
+question: Which teams cover Gateway API?
+status: draft
+publication: coverage
+graphql:
+  query: |
+    query GatewayApiCoverage($evaluationTime: DateTime) {
+      org(evaluationTime: $evaluationTime) {
+        findCoverage(text: "Gateway API") {
+          team { id }
+          ended
+          reviewState
+        }
+      }
+    }
+  select: org.findCoverage[]
+python:
+  code: |
+    view.find_coverage("Gateway API", evaluation_time=evaluation_time)
+  select: "[]"
+answers:
+  - revision: current
+    evaluated_at: 2026-06-30
+    rows:
+      - {team: {id: "id:team-ingress-pm"}, ended: false, reviewState: confirmed}
+      - {team: {id: "id:team-networking-pm"}, ended: false, reviewState: due}
+  - revision: current
+    evaluated_at: 2026-07-01
+    rows:
+      - {team: {id: "id:team-ingress-pm"}, ended: false, reviewState: due}
+      - {team: {id: "id:team-product-management"}, ended: false, reviewState: unconfirmed}
+      - {team: {id: "id:team-networking-pm"}, ended: true, reviewState: overdue}
+why: >
+  Networking PM covers Gateway API until 30 June 2026, and its March review is due by then. From
+  1 July its assignment has ended and the review is overdue, so the delegation from Product
+  Management, which has never been reviewed, surfaces as unconfirmed. Ingress PM covers Gateway
+  API with no end date, and its June review is confirmed until the quarter turns. Covering rows
+  come first, then by team name.

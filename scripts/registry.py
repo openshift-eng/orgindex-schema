@@ -87,6 +87,7 @@ class EntityTypeSource(LifecycleSource):
     namespace: str
     names_unique: bool
     dataset: str
+    depends_on: tuple[str, ...]
     aliases: tuple[str, ...] = ()
     attributes: dict[str, AttributeSource] = Field(default_factory=dict)
 
@@ -100,6 +101,7 @@ class RelationSource(LifecycleSource):
     instance_key: tuple[str, ...] = ()
     validity: bool = False
     dataset: str | None = None
+    depends_on: tuple[str, ...] = ()
     derivation: Derivation | None = None
     attributes: dict[str, AttributeSource] = Field(default_factory=dict)
 
@@ -319,6 +321,7 @@ class _Checker:
         self._known("entities", name, "namespace", [source.namespace], self.header.namespaces, "namespace")
         self._known("entities", name, "dataset", [source.dataset], self.header.datasets, "dataset")
         self._known("entities", name, "aliases", source.aliases, self.header.alias_types, "alias type")
+        self._check_data_sources("entities", name, source.depends_on)
         return EntityType(
             **_lifecycle(source),
             privacy=source.privacy,
@@ -326,6 +329,7 @@ class _Checker:
             namespace=source.namespace,
             names_unique=source.names_unique,
             dataset=source.dataset,
+            depends_on=tuple(sorted(set(source.depends_on))),
             aliases=source.aliases,
             attributes=self._attributes("entities", name, source.attributes, source.privacy, variants),
         )
@@ -362,9 +366,33 @@ class _Checker:
             instance_key=source.instance_key,
             validity=source.validity,
             dataset=source.dataset,
+            depends_on=self._relation_data_sources(name, source),
             derivation=source.derivation,
             attributes=self._attributes(kind, name, source.attributes, source.privacy, variants),
         )
+
+    def _check_data_sources(self, kind: str, name: str, codes: Iterable[str]) -> None:
+        codes = list(codes)
+        if not codes:
+            self._report(kind, name, "depends_on", "names at least one data source")
+        known = self.vocabularies.get("data_source")
+        for code in codes:
+            if known is None or code not in known.codes:
+                self._report(kind, name, "depends_on", f"unknown data source {code!r}")
+
+    def _relation_data_sources(self, name: str, source: RelationSource) -> tuple[str, ...]:
+        """A stored relation declares its data sources. A derived one takes them from its inputs."""
+        derivation = source.derivation
+        if derivation is None:
+            self._check_data_sources("relations", name, source.depends_on)
+            return tuple(sorted(set(source.depends_on)))
+        if source.depends_on:
+            self._report(
+                "relations", name, "depends_on", "a derived relation takes its data sources from what it derives from"
+            )
+        inputs = [*(derivation.union or ()), *filter(None, [derivation.closure])]
+        found = {code for member in inputs if member in self.relations for code in self.relations[member].depends_on}
+        return tuple(sorted(found))
 
     def _check_derivation(self, name: str, source: RelationSource) -> None:
         kind = "relations"

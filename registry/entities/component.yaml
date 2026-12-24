@@ -10,6 +10,7 @@ component:
   namespace: id
   names_unique: true
   dataset: components
+  depends_on: [git]
   attributes:
     name: {type: string, summary: The component name. Names are unique among components., filterable: true, orderable: true}
     description: {type: text, optional: true, privacy: personal, summary: What the component does.}

@@ -55,11 +55,21 @@ BROKEN = [
     ),
     pytest.param({"answers": (Answer(revision="z", ids=frozenset()),)}, "unknown revision 'z'", id="revision"),
     pytest.param(
+        {"answers": (Answer(revision="a", variant="secret", ids=frozenset()),)},
+        "unknown variant 'secret'",
+        id="variant",
+    ),
+    pytest.param(
         {"answers": (Answer(revision="a", ids=frozenset()), Answer(revision="a", ids=frozenset()))},
         "two answers for the same revision",
         id="duplicate-answer",
     ),
 ]
+
+
+def test_one_revision_can_have_an_answer_per_variant() -> None:
+    answers = (Answer(revision="a", ids=frozenset()), Answer(revision="a", variant="pii_free", error="REDACTED"))
+    assert entry_problems(VALID.model_copy(update={"answers": answers}), FIXTURE) == []
 
 
 @pytest.mark.parametrize(("changes", "problem"), BROKEN)
@@ -90,3 +100,45 @@ def test_an_answer_sets_exactly_one_kind(fields: dict[str, Any]) -> None:
 def test_an_entry_needs_at_least_one_answer() -> None:
     with pytest.raises(ValidationError):
         Entry.model_validate({**VALID.model_dump(mode="json"), "answers": []})
+
+
+COVERAGE = ENTRIES["coverage-over-time"]
+UNDATED_QUERY = """
+query GatewayApiCoverage {
+  org {
+    findCoverage(text: "Gateway API") { team { id } ended reviewState }
+  }
+}
+"""
+UNUSED_QUERY = """
+query GatewayApiCoverage($evaluationTime: DateTime) {
+  org {
+    findCoverage(text: "Gateway API") { team { id } ended reviewState }
+  }
+}
+"""
+
+
+@pytest.mark.parametrize(
+    ("changes", "problem"),
+    [
+        pytest.param(
+            {"graphql": COVERAGE.graphql.model_copy(update={"query": UNDATED_QUERY})},
+            "dated answers need the GraphQL variable $evaluationTime",
+            id="graphql-undeclared",
+        ),
+        pytest.param(
+            {"graphql": COVERAGE.graphql.model_copy(update={"query": UNUSED_QUERY})},
+            "GraphQL declares $evaluationTime but never uses it",
+            id="graphql-unused",
+        ),
+        pytest.param(
+            {"python": COVERAGE.python.model_copy(update={"code": 'view.find_coverage("Gateway API")'})},
+            "dated answers need the Python name evaluation_time",
+            id="python-unused",
+        ),
+    ],
+)
+def test_dated_answers_need_the_evaluation_time_in_both_forms(changes: dict[str, Any], problem: str) -> None:
+    assert entry_problems(COVERAGE, FIXTURE) == []
+    assert problem in entry_problems(COVERAGE.model_copy(update=changes), FIXTURE)

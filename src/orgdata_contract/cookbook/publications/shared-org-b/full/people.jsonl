@@ -1,0 +1,30 @@
+{"dataset":"people","primitive_version":1,"registry_version":"0.2.0","status":{"bot":"present","bot.display_name":"present","employee":"present","employee.display_name":"present","employee.job_title":"present","external":"present","external.display_name":"present","people_member":"present","role_holder":"present","role_holder.descriptions":"present","role_holder.role":"present"},"variant":"full"}
+{"attrs":{"display_name":"ci-bot-gh"},"id":"gh:9001","type":"bot"}
+{"attrs":{"display_name":"kim-ext"},"id":"gh:9002","type":"external"}
+{"attrs":{"display_name":"Alice","job_title":"Software Engineer"},"id":"ldap:alice","type":"employee"}
+{"attrs":{"display_name":"Bob","job_title":"Engineering Manager"},"id":"ldap:bob","type":"employee"}
+{"attrs":{"display_name":"Dave","job_title":"Technical Writer"},"id":"ldap:dave","type":"employee"}
+{"attrs":{"display_name":"Erin","job_title":"Senior Software Engineer"},"id":"ldap:erin","type":"employee"}
+{"attrs":{"display_name":"Jsmith","job_title":"Software Engineer"},"id":"ldap:jsmith","type":"employee"}
+["people_member","id:team-alpha","ldap:alice"]
+["people_member","id:team-alpha-watchers","gh:9001"]
+["people_member","id:team-alpha-watchers","gh:9002"]
+["people_member","id:team-alpha-watchers","ldap:alice"]
+["people_member","id:team-alpha-watchers","ldap:dave"]
+["people_member","id:team-beta","ldap:bob"]
+["people_member","id:team-delta","ldap:jsmith"]
+["people_member","id:team-eng-everyone","gh:9001"]
+["people_member","id:team-eng-everyone","gh:9002"]
+["people_member","id:team-eng-everyone","ldap:alice"]
+["people_member","id:team-eng-everyone","ldap:bob"]
+["people_member","id:team-eng-everyone","ldap:dave"]
+["people_member","id:team-eng-everyone","ldap:erin"]
+["people_member","id:team-gamma","gh:9001"]
+["people_member","id:team-gamma","gh:9002"]
+["people_member","id:team-gamma","ldap:dave"]
+["role_holder","id:team-alpha","ldap:bob",{"descriptions":["Bob manages Alpha in revision B only."],"role":"manager"}]
+["role_holder","id:team-beta","ldap:bob",{"descriptions":["Bob is Beta's escalation manager.","Bob manages and leads Beta."],"role":"manager"}]
+["role_holder","id:team-beta","ldap:bob",{"descriptions":["Bob manages and leads Beta."],"role":"team_lead"}]
+["role_holder","id:team-gamma","ldap:dave",{"descriptions":["Dave reviews Gamma's documentation for quality."],"role":"qe"}]
+["role_holder","id:team-gamma","ldap:erin",{"descriptions":["Erin leads Gamma and owns its quality although the People exclusion removes her."],"role":"qe"}]
+["role_holder","id:team-gamma","ldap:erin",{"descriptions":["Erin leads Gamma and owns its quality although the People exclusion removes her."],"role":"team_lead"}]

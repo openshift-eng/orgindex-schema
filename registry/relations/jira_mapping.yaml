@@ -11,6 +11,7 @@ jira_mapping:
     types: {type: "list[code:jira_type]", summary: What the unit uses the Jira project or component for., filterable: true}
   privacy: organizational
   dataset: core
+  depends_on: [git]
   owner: cyborg
   stability: experimental
   since: 0.2.0

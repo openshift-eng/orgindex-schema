@@ -10,6 +10,7 @@ people_member:
   multiplicity: many
   privacy: personal
   dataset: people
+  depends_on: [git, ldap, github]
   owner: cyborg
   stability: experimental
   since: 0.2.0

@@ -6,7 +6,7 @@ publications:
     source: >
       The shared organizational fixture of OCPCRT-1005, in openshift-eng/cyborg under
       org_tools/orglib/tests/fixtures/shared_org. Paths are relative to its config directory.
-    revisions: [a, b, move, owner-change]
+    revisions: [a, b, move, owner-change, rename]
     activations:
       - {sequence: 41, at: "2026-09-30T12:00:00Z", revision: a}
       - {sequence: 42, at: "2026-10-02T12:00:00Z", revision: b}
@@ -40,8 +40,10 @@ publications:
   coverage:
     source: >
       The ownership coverage fixture of OCPCRT-971 (tests/data/coverage_index.json), plus an
-      Ingress PM entry that also covers Gateway API with no end date. The extra entry gives two
-      results before midnight on 30 June 2026 and three after, so paging can cross midnight.
+      Ingress PM team, last reviewed on 1 June 2026, whose entry covers Gateway API with no end
+      date. The extra entry gives two results before midnight on 30 June 2026 and three after,
+      so paging can cross midnight. Review states follow the quarterly rule of OCPCRT-973:
+      reviewed this quarter is confirmed, last quarter due, earlier overdue, never unconfirmed.
     revisions: [current]
     entities:
       "id:team-product-management": {type: team, name: Product Management}

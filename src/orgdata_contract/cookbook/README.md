@@ -14,6 +14,21 @@ The entries are drafts, written ahead of the reader and the GraphQL service as t
 
 When the reader and the GraphQL service can load the fixture, CI will run both forms and compare them with the answers, and an entry moves from `draft` to `verified`. The GraphQL field names and the Python `view` methods in the drafts are proposals for OCPCRT-1027 and OCPCRT-1032. Running the entries will settle them.
 
+## Running the cookbook
+
+`orgdata_contract.cookbook` loads and runs the entries, so every implementation answers the same questions the same way. It needs the `cookbook` extra.
+
+- `load_entries()` and `load_fixture()` return the typed entries and the fixture.
+- `publication_dir(publication, revision, variant)` locates the fixture publication of a revision.
+- `run_python(entry.python, view, answer.evaluation_time)` runs a snippet with `view` bound and returns the value of its last expression. An error with a `code` attribute becomes a `SnippetError`, which `compare_error` matches against error answers.
+- `select(result, path)` follows a select path, and `compare(answer, selected)` returns `None` on a match, or what differs.
+
+Rows compare only the keys the expected row names, so an answer states what the question is about and nothing more. Keys use GraphQL field names, and a Python result may carry the same field in snake_case, such as `review_state` for `reviewState`. An entry with dated answers declares and uses `$evaluationTime` in its query and `evaluation_time` in its snippet.
+
+## Fixture publications
+
+`publications/` holds what the producer writes for each revision of the shared fixture: one directory per publication and variant, as each audience's bucket receives it, with `manifest.json`, `descriptor.json` and one JSON Lines file per dataset. The cyborg producer regenerates them with `python -m tests.fixtures.shared_org.publish`, and its tests fail when its output drifts from these copies. The coverage publication has no copy yet.
+
 ## Entry format
 
 One YAML file per entry in `entries/`, named after the entry ID.
@@ -27,12 +42,12 @@ One YAML file per entry in `entries/`, named after the entry ID.
 | `mcp_tool` | Optional. The snake_case name of the MCP shortcut tool this entry becomes |
 | `graphql` | `query`, its `variables`, and the `select` path that extracts the answer from `data` |
 | `python` | `code` run with `view` bound to the revision's view, and the `select` path that extracts the answer from its result |
-| `answers` | One per revision, or per revision and `evaluated_at` date when time matters |
+| `answers` | One per revision and variant, or per revision, variant and `evaluated_at` date when time matters. `variant` defaults to `full`. |
 | `why` | Why the answer is what it is, written for a reader with no context |
 
 An answer sets exactly one kind:
 
-- `ids`: namespaced IDs, compared as a set;
+- `ids`: namespaced IDs, compared as a set, where a repeated ID fails the answer;
 - `rows`: an ordered list of mappings;
 - `data`: an exact value;
 - `value`: a single scalar;

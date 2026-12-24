@@ -9,7 +9,7 @@ This repository used to publish `orgindex-schema`. Its 0.1.x line continues on t
 - `registry/`: the source of truth, with entity types, relations, vocabularies and records, one YAML file per element. See [registry/README.md](registry/README.md).
 - `src/orgdata_contract/descriptor.json`: the compiled descriptor, with its typed model in `orgdata_contract.descriptor`.
 - `src/orgdata_contract/legacy.py`: the 0.x index models, re-exported from `orgindex-schema`.
-- `cookbook/`: questions with GraphQL and Python answers on fixture revisions. See [cookbook/README.md](cookbook/README.md).
+- `src/orgdata_contract/cookbook/`: questions with GraphQL and Python answers on fixture revisions, the fixture publications they run against, and the runner in `orgdata_contract.cookbook`. Readers and the GraphQL service install `orgdata-contract[cookbook]` and answer the same questions. See [the cookbook README](src/orgdata_contract/cookbook/README.md).
 
 ## Installation
 

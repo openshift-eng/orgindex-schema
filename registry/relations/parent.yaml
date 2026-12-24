@@ -9,6 +9,7 @@ parent:
   multiplicity: one
   privacy: organizational
   dataset: core
+  depends_on: [git]
   owner: cyborg
   stability: experimental
   since: 0.2.0

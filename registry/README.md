@@ -16,6 +16,7 @@ This first version covers what the shared organizational fixture and the cookboo
 - Every reference resolves: entity types, namespaces, datasets, alias types, vocabularies in `code:` types, records in `record:` types and entity types in `ref:` types.
 - A relation that allows several instances per pair declares an instance key made of its own attributes, never a list position or a source location.
 - A stored relation names its dataset. A derived relation, a union of stored relations or the closure of one, has no dataset, because readers compute it.
+- Every entity type and stored relation lists the data sources it depends on, from the `data_source` vocabulary. A derived relation takes the union of its inputs' sources. Publications mark an element `incomplete` when one of its sources was not read completely, so readers know which answers an outage affects and which stay usable.
 - Inverse names are unique across relations and their inverses.
 - Every problem is reported with the file and the field it concerns.
 

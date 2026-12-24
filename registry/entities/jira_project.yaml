@@ -9,5 +9,6 @@ jira_project:
   namespace: jira
   names_unique: true
   dataset: core
+  depends_on: [git]
   attributes:
     key: {type: string, summary: The Jira project key., filterable: true, orderable: true}

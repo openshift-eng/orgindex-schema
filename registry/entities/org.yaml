@@ -9,6 +9,7 @@ org:
   namespace: id
   names_unique: true
   dataset: core
+  depends_on: [git]
   attributes:
     name: {type: string, summary: The display name. Names are unique within the type., filterable: true, orderable: true}
     description: {type: text, optional: true, privacy: personal, summary: What the entity does.}

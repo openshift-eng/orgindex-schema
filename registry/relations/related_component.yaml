@@ -11,6 +11,7 @@ related_component:
     types: {type: "list[code:related_component_type]", summary: How the components relate., filterable: true}
   privacy: organizational
   dataset: components
+  depends_on: [git]
   owner: cyborg
   stability: experimental
   since: 0.2.0

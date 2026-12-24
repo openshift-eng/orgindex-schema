@@ -1,8 +1,8 @@
-"""Cookbook of verified questions about the organizational data contract (OCPCRT-1036).
+"""Checks that cookbook entries are well formed (OCPCRT-1036).
 
-Each entry asks one question, answers it with a GraphQL query and an equivalent Python snippet, and
-states the expected answer on a fixture revision. Draft entries are written ahead of the reader and
-the GraphQL service (OCPCRT-1042), so the checks here validate the entries themselves.
+The entries, their models and the runner live in `orgdata_contract.cookbook`, so every
+implementation runs the same questions. These checks validate the entries themselves and need the
+dev dependencies, such as graphql-core.
 """
 
 from __future__ import annotations
@@ -10,116 +10,30 @@ from __future__ import annotations
 import ast
 import json
 import re
-from datetime import date, datetime
-from enum import StrEnum
-from pathlib import Path
-from typing import Any
 
-import yaml
-from graphql import GraphQLSyntaxError, OperationDefinitionNode, parse
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from graphql import GraphQLSyntaxError, OperationDefinitionNode, VariableNode, Visitor, parse, visit
 
-COOKBOOK_DIR = Path(__file__).resolve().parent.parent / "cookbook"
-ENTRIES_DIR = COOKBOOK_DIR / "entries"
-FIXTURE_FILE = COOKBOOK_DIR / "fixture.yaml"
+from orgdata_contract.cookbook import (
+    EVALUATION_TIME_NAME,
+    EVALUATION_TIME_VARIABLE,
+    Answer,
+    Entry,
+    Fixture,
+    GraphQLForm,
+    PythonForm,
+    load_entries,
+    load_fixture,
+)
+from orgdata_contract.descriptor import load_descriptor
 
-# The runner provides this variable from an answer's evaluation date.
-EVALUATION_TIME_VARIABLE = "evaluationTime"
-ANSWER_KINDS = ("ids", "rows", "data", "value", "error")
+__all__ = ["Answer", "Entry", "entry_problems", "load_entries", "load_fixture", "referenced_ids"]
+
 ENTRY_ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 TOOL_NAME = re.compile(r"^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$")
 # Dotted field names, where [] flattens a list, for example org.team.roleHolders.edges[].node.id
 SELECT_PATH = re.compile(r"^(?:\[\]|[A-Za-z_]\w*(?:\[\])?)(?:\.[A-Za-z_]\w*(?:\[\])?)*$")
 NAMESPACED_ID = re.compile(r"\b(?:id|ldap|gh|jira):[A-Za-z0-9][\w./-]*")
-
-
-class Status(StrEnum):
-    DRAFT = "draft"
-    VERIFIED = "verified"
-
-
-class _Model(BaseModel):
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-
-class GraphQLForm(_Model):
-    query: str
-    variables: dict[str, Any] = Field(default_factory=dict)
-    select: str
-
-
-class PythonForm(_Model):
-    code: str
-    select: str
-
-
-class Answer(_Model):
-    """The expected result on one revision, at one evaluation date when time matters. Exactly one kind is set."""
-
-    revision: str
-    evaluated_at: date | None = None
-    ids: frozenset[str] | None = None
-    rows: tuple[dict[str, Any], ...] | None = None
-    data: Any = None
-    value: bool | int | str | None = None
-    error: str | None = None
-
-    @model_validator(mode="after")
-    def _exactly_one_kind(self) -> Answer:
-        kinds = [kind for kind in ANSWER_KINDS if kind in self.model_fields_set]
-        if len(kinds) != 1:
-            raise ValueError(f"an answer sets exactly one of {', '.join(ANSWER_KINDS)}, not {kinds or 'none'}")
-        return self
-
-
-class Entry(_Model):
-    id: str
-    question: str
-    status: Status
-    publication: str
-    graphql: GraphQLForm
-    python: PythonForm
-    answers: tuple[Answer, ...] = Field(min_length=1)
-    why: str
-    mcp_tool: str | None = None
-
-
-class FixtureEntity(_Model):
-    type: str
-    name: str
-    path: str | None = None
-
-
-class Activation(_Model):
-    sequence: int
-    at: datetime
-    revision: str
-
-
-class Publication(_Model):
-    source: str
-    revisions: tuple[str, ...]
-    activations: tuple[Activation, ...] = ()
-    entities: dict[str, FixtureEntity]
-    principals: dict[str, str]
-
-    def known_ids(self) -> frozenset[str]:
-        return frozenset(self.entities) | frozenset(self.principals)
-
-
-class Fixture(_Model):
-    publications: dict[str, Publication]
-
-
-def load_fixture() -> Fixture:
-    return Fixture.model_validate(yaml.safe_load(FIXTURE_FILE.read_text()))
-
-
-def load_entries(entries_dir: Path = ENTRIES_DIR) -> dict[str, Entry]:
-    """Every cookbook entry, keyed by its file name without the extension."""
-    return {
-        path.stem: Entry.model_validate(yaml.safe_load(path.read_text())) for path in sorted(entries_dir.glob("*.yaml"))
-    }
+VARIANTS = frozenset(load_descriptor().variants)
 
 
 def referenced_ids(entry: Entry) -> frozenset[str]:
@@ -140,9 +54,12 @@ def entry_problems(entry: Entry, fixture: Fixture) -> list[str]:
     if publication is None:
         return [*problems, f"unknown publication {entry.publication!r}"]
 
-    runner_variables = {EVALUATION_TIME_VARIABLE} if any(a.evaluated_at for a in entry.answers) else set()
+    dated = any(answer.evaluated_at for answer in entry.answers)
+    runner_variables = {EVALUATION_TIME_VARIABLE} if dated else set()
     problems.extend(_graphql_problems(entry.graphql, runner_variables))
     problems.extend(_python_problems(entry.python))
+    if dated:
+        problems.extend(_evaluation_time_problems(entry))
     for form, path in (("graphql", entry.graphql.select), ("python", entry.python.select)):
         if not SELECT_PATH.match(path):
             problems.append(f"{form} select path {path!r} is not dotted field names with optional []")
@@ -151,9 +68,11 @@ def entry_problems(entry: Entry, fixture: Fixture) -> list[str]:
     for answer in entry.answers:
         if answer.revision not in publication.revisions:
             problems.append(f"answer for unknown revision {answer.revision!r}")
-    occasions = [(answer.revision, answer.evaluated_at) for answer in entry.answers]
+        if answer.variant not in VARIANTS:
+            problems.append(f"answer for unknown variant {answer.variant!r}")
+    occasions = [(answer.revision, answer.variant, answer.evaluated_at) for answer in entry.answers]
     if len(occasions) != len(set(occasions)):
-        problems.append("two answers for the same revision and evaluation date")
+        problems.append("two answers for the same revision, variant and evaluation date")
     return problems
 
 
@@ -181,3 +100,33 @@ def _python_problems(form: PythonForm) -> list[str]:
     if not module.body or not isinstance(module.body[-1], ast.Expr):
         return ["Python snippet does not end in an expression that gives the result"]
     return []
+
+
+def _evaluation_time_problems(entry: Entry) -> list[str]:
+    """A dated answer only means something if both forms pass its evaluation time on."""
+    problems: list[str] = []
+    try:
+        document = parse(entry.graphql.query)
+    except GraphQLSyntaxError:
+        return problems
+    operations = [node for node in document.definitions if isinstance(node, OperationDefinitionNode)]
+    declared = {d.variable.name.value for op in operations for d in op.variable_definitions or ()}
+    used: set[str] = set()
+
+    class _Uses(Visitor):
+        def enter_variable(self, node: VariableNode, *_: object) -> None:
+            used.add(node.name.value)
+
+    for operation in operations:
+        visit(operation.selection_set, _Uses())
+    if EVALUATION_TIME_VARIABLE not in declared:
+        problems.append(f"dated answers need the GraphQL variable ${EVALUATION_TIME_VARIABLE}")
+    elif EVALUATION_TIME_VARIABLE not in used:
+        problems.append(f"GraphQL declares ${EVALUATION_TIME_VARIABLE} but never uses it")
+    try:
+        names = {node.id for node in ast.walk(ast.parse(entry.python.code)) if isinstance(node, ast.Name)}
+    except SyntaxError:
+        return problems
+    if EVALUATION_TIME_NAME not in names:
+        problems.append(f"dated answers need the Python name {EVALUATION_TIME_NAME}")
+    return problems

@@ -1,0 +1,2 @@
+{"dataset":"people","primitive_version":1,"registry_version":"0.2.0","status":{"bot":"present","bot.display_name":"present","employee":"redacted","employee.display_name":"redacted","employee.job_title":"redacted","external":"redacted","external.display_name":"redacted","people_member":"redacted","role_holder":"redacted","role_holder.descriptions":"redacted","role_holder.role":"redacted"},"variant":"pii_free"}
+{"attrs":{"display_name":"ci-bot-gh"},"id":"gh:9001","type":"bot"}

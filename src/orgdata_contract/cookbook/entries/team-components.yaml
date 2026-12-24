@@ -23,6 +23,9 @@ python:
 answers:
   - revision: a
     ids: ["id:component-widget-ui"]
+  - revision: a
+    variant: pii_free
+    ids: ["id:component-widget-ui"]
 why: >
   Gamma owns widget-ui. widget-ui takes input from widget-api, which confers no ownership of
-  widget-api.
+  widget-api. Ownership is organizational, so the PII-free variant gives the same answer.

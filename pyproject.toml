@@ -7,7 +7,7 @@ name = "orgdata-contract"
 # Version is derived from the git tag by hatch-vcs (see [tool.hatch.version]).
 # The package shares its compatibility prefix with the registry version; see COMPATIBILITY.md.
 dynamic = ["version"]
-description = "The organizational data contract: the registry descriptor every publication carries, and the 0.x index models re-exported from orgindex-schema. Primarily for internal Red Hat / openshift-eng use."
+description = "The organizational data contract: the registry descriptor every publication carries, the cookbook every implementation answers, and the 0.x index models re-exported from orgindex-schema. Primarily for internal Red Hat / openshift-eng use."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
@@ -35,6 +35,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# orgdata_contract.cookbook: load the cookbook entries to run them against a reader.
+cookbook = [
+    "pyyaml>=6.0.1,<7",
+]
 dev = [
     "pytest>=8.0,<9",
     "mypy>=1.13,<2.0",
@@ -65,7 +69,7 @@ packages = ["src/orgdata_contract"]
 
 [tool.hatch.build.targets.sdist]
 # Ship the sources needed to rebuild and verify the contract, nothing else.
-include = ["src", "tests", "scripts", "cookbook", "registry", "Makefile", "COMPATIBILITY.md"]
+include = ["src", "tests", "scripts", "registry", "Makefile", "COMPATIBILITY.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

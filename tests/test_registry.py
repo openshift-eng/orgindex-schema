@@ -5,9 +5,9 @@ import shutil
 from pathlib import Path
 
 import pytest
-from scripts.cookbook import load_entries
 from scripts.registry import REGISTRY_DIR, RegistryError, compile_registry
 
+from orgdata_contract.cookbook import load_entries
 from orgdata_contract.descriptor import DESCRIPTOR_FILE, TypeKind, ValueType, load_descriptor, parse_type
 
 DESCRIPTOR = compile_registry()
@@ -174,6 +174,17 @@ MISTAKES = [
         "is less strict than 'people_member', which it derives from",
         id="derived-privacy",
     ),
+    pytest.param(
+        "entities/team.yaml", "depends_on: [git]", "depends_on: [svn]", "unknown data source 'svn'", id="data-source"
+    ),
+    pytest.param("entities/team.yaml", "  depends_on: [git]\n", "", "depends_on: Field required", id="no-data-source"),
+    pytest.param(
+        "relations/ancestor.yaml",
+        "  privacy: organizational\n",
+        "  privacy: organizational\n  depends_on: [git]\n",
+        "a derived relation takes its data sources from what it derives from",
+        id="derived-data-source",
+    ),
 ]
 
 
@@ -224,3 +235,10 @@ def test_every_registered_type_parses() -> None:
     attributes += [f for r in DESCRIPTOR.records.values() for f in r.fields.values()]
     for attribute in attributes:
         parse_type(attribute.type)
+
+
+def test_derived_relations_depend_on_their_inputs_data_sources() -> None:
+    relations = DESCRIPTOR.relations
+    assert relations["effective_member"].depends_on == ("git", "github", "ldap")
+    assert relations["ancestor"].depends_on == relations["parent"].depends_on == ("git",)
+    assert DESCRIPTOR.entity_types["employee"].depends_on == ("ldap",)

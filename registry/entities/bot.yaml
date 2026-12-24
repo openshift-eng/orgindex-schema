@@ -10,6 +10,7 @@ bot:
   namespace: gh
   names_unique: false
   dataset: people
+  depends_on: [git, github]
   aliases: [github_login]
   attributes:
     display_name: {type: string, summary: "The name shown for the account, usually its login.", filterable: true}

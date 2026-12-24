@@ -1,0 +1,1114 @@
+{
+  "registry_version": "0.2.0",
+  "primitive_version": 1,
+  "privacy_classes": {
+    "confidential": {
+      "description": "Sensitive business content, such as customer names and free-text notes.",
+      "variants": [
+        "full"
+      ]
+    },
+    "organizational": {
+      "description": "Structure any employee may see, such as team names, hierarchy, component names, Jira mappings and Slack channels.",
+      "variants": [
+        "pii_free",
+        "full"
+      ]
+    },
+    "personal": {
+      "description": "Anything about an identifiable person, including UIDs, names, emails, handles, managers, memberships and escalation contacts.",
+      "variants": [
+        "full"
+      ]
+    }
+  },
+  "variants": {
+    "full": {
+      "description": "Every element. Granted only to named groups and services authorized for both personal and confidential data."
+    },
+    "pii_free": {
+      "description": "Organizational elements only. The default for authenticated people and applications."
+    }
+  },
+  "namespaces": {
+    "gh": {
+      "description": "GitHub-only accounts such as bots and external collaborators, by numeric GitHub ID."
+    },
+    "id": {
+      "description": "Entities from the identity map, by stable ID."
+    },
+    "jira": {
+      "description": "Jira projects and components, by project key and component name."
+    },
+    "ldap": {
+      "description": "Anyone in LDAP, by UID."
+    }
+  },
+  "alias_types": {
+    "email": {
+      "description": "An email address."
+    },
+    "github_login": {
+      "description": "A GitHub login. Logins can be renamed and reused, so each alias keeps its history."
+    },
+    "slack_id": {
+      "description": "A Slack member ID."
+    }
+  },
+  "datasets": {
+    "components": {
+      "description": "Components, their ownership and their links to other components."
+    },
+    "core": {
+      "description": "Organizations, pillars, team groups and teams, their hierarchy and context, and Jira mappings."
+    },
+    "people": {
+      "description": "People, bots and external collaborators, with their memberships and roles."
+    }
+  },
+  "vocabularies": {
+    "component_kind": {
+      "summary": "What kind of component an entry describes.",
+      "description": "The component type from the component stanza. The first four codes match orglib's AllowedConfigTypeComponents, and cloud_service is the cloud service type documented in the index contract.\n",
+      "owner": "cyborg",
+      "stability": "experimental",
+      "since": "0.2.0",
+      "deprecated": null,
+      "extensible": true,
+      "codes": {
+        "api": "An API.",
+        "cloud_service": "A cloud service, whose owners are found by its service-name account tag.",
+        "product": "A product.",
+        "system": "A system or software component.",
+        "website": "A website."
+      }
+    },
+    "context_type": {
+      "summary": "What a context document is about.",
+      "description": "Classifies the authoritative documents a team, group or component points to. A document can carry several types. The codes match orglib's ContextType.",
+      "owner": "cyborg",
+      "stability": "experimental",
+      "since": "0.2.0",
+      "deprecated": null,
+      "extensible": true,
+      "codes": {
+        "architectural_proposals": "Proposals and decision records for significant architectural changes. Includes ADRs, enhancement proposals, and any format used to record technical decisions.",
+        "architecture_diagram": "Visual representation of system architecture: high-level system context, component interaction, data flow, deployment topology.",
+        "architecture_principles": "Architectural guidelines and constraints: design philosophies, technology choices, performance requirements, and the rationale behind them.",
+        "architecture_review_process": "How architectural changes are proposed, reviewed, approved, and recorded. Includes when an ADR or enhancement proposal is required and who reviews them.",
+        "backport_process": "How changes are backported between branches, including upstream-to-downstream and across release branches. Covers branch rules, approval requirements, and tooling.",
+        "ci_cd_configuration": "CI/CD pipeline configuration, required checks, merge criteria, test suite expectations, and deployment processes.",
+        "code_review_standards": "Standards for code review: turnaround SLAs, required reviewer counts, style guide references, and approval criteria.",
+        "communication_workflows": "How to navigate the professional landscape when you have a problem, question, or risk. Covers escalating blockers, requesting decisions, surfacing risks, and running effective meetings.",
+        "dependency_map": "Cross-team dependencies: which teams this team depends on and which depend on it, the nature of each relationship, and how teams stay in sync.",
+        "development_standards": "Org-wide or team-level coding standards, conventions, and practices. Includes the standard itself, its scope, rationale, and how compliance is verified.",
+        "escalation_paths": "How to get help when something is blocked, broken, or needs a decision from outside the team. Defines who to contact for what kind of problem, through which channels.",
+        "key_contacts": "Roles, areas of responsibility, and the people filling them. Includes how to reach them and when to engage them.",
+        "operating_model": "How work gets done at this level: methodology, cadence, rituals, how information flows, how decisions cascade.",
+        "problem_response_procedures": "How problems are detected, classified, responded to, and resolved. Severity definitions, on-call rotations, communication protocols, and post-resolution review.",
+        "professional_effectiveness": "Foundational references and tools for models, frameworks, and skills that make people more effective. Concepts like Professional Boundaries, Ladder of Leadership, Speech Acts.",
+        "registered_ai_agents": "AI agents available at this level of the org: what they do, how to invoke them, and what context they need.",
+        "registered_ai_plugins": "Extensions that connect AI tooling to external systems. Wraps a system's API into a form agents can use.",
+        "registered_ai_skills": "Specific capabilities or actions an agent can perform: discrete units of work like generating a refinement agenda or summarizing a PR.",
+        "release_checklist": "Step-by-step checklist for release day activities. The tactical 'do these things in this order' artifact.",
+        "release_framework": "How releases are planned, approved, built, and shipped. The overall model: release cadence, approval gates, rollback procedures, and readiness criteria.",
+        "security_guidelines": "Security requirements and compliance standards: FIPS, FedRAMP, vulnerability management, security review processes, and how to handle security-sensitive changes.",
+        "systems_onboarding": "How to get access to and set up the systems, tools, and environments needed to do work. System access, tool configuration, and environment setup.",
+        "team_onboarding": "Documentation for onboarding new team members. Environment setup, access provisioning, key contacts, ramp-up expectations.",
+        "team_overview": "Overview of a team, group, pillar, area, or org: purpose, scope, how it fits within the larger organization, what it is trying to achieve.",
+        "team_principles": "Guiding principles that inform decisions and behavior. Not just rules, but the why behind them and what they optimize for.",
+        "testing_standards": "Testing philosophy, expectations, and practices: what types of testing are required, coverage expectations, where tests live, and test framework choices.",
+        "upstream_context": "How a team or component participates in upstream communities: key people, contribution patterns, PR processes, mailing lists, and key relationships.",
+        "upstream_sig": "Link to an upstream Special Interest Group (SIG) that a team participates in. Includes the SIG's scope, the team's role, and relevant community links.",
+        "work_backlog_process": "How the backlog is maintained: refinement cadence, prioritization approach, acceptance criteria standards, and sizing conventions.",
+        "work_intake_process": "How work enters the system: defined intake channels, triage processes, and routing rules for new requests.",
+        "work_tracking_process": "How work is tracked, categorized, and managed in the system of record. Includes issue type conventions, field requirements, and workflow expectations."
+      }
+    },
+    "data_source": {
+      "summary": "A system the producer reads organizational facts from.",
+      "description": "Every publication records an observation of each data source it read: which instance, the observed revision, when, and whether the read was complete. Each entity type and relation lists the data sources it depends on, so a reader knows which answers an incomplete read affects and which it leaves intact.\n",
+      "owner": "cyborg",
+      "stability": "experimental",
+      "since": "0.2.0",
+      "deprecated": null,
+      "extensible": true,
+      "codes": {
+        "git": "The organization's configuration repository at one revision.",
+        "github": "GitHub account lookups, such as the numeric account ID behind a login.",
+        "ldap": "The corporate directory, for people, groups and their attributes."
+      }
+    },
+    "inheritance_mode": {
+      "summary": "How a context document interacts with context inherited from above.",
+      "description": "An additive document joins the inherited ones. A superseding document removes only the overlapping context types from inherited documents, which keep their other types.\n",
+      "owner": "cyborg",
+      "stability": "experimental",
+      "since": "0.2.0",
+      "deprecated": null,
+      "extensible": false,
+      "codes": {
+        "additive": "Joins the inherited documents.",
+        "supersedes": "Replaces the inherited documents for the context types it declares."
+      }
+    },
+    "jira_type": {
+      "summary": "What a team uses a Jira project or component for.",
+      "description": "The purpose of a Jira mapping. A team can map the same Jira project or component for several purposes.\n",
+      "owner": "cyborg",
+      "stability": "experimental",
+      "since": "0.2.0",
+      "deprecated": null,
+      "extensible": true,
+      "codes": {
+        "bugs": "Where bugs for the team's work are filed.",
+        "main": "The team's main Jira project or component."
+      }
+    },
+    "related_component_type": {
+      "summary": "How one component relates to another.",
+      "description": "The type of a link between two components. A link never confers ownership. The codes match orglib's AllowedRelatedComponentTypes.\n",
+      "owner": "cyborg",
+      "stability": "experimental",
+      "since": "0.2.0",
+      "deprecated": null,
+      "extensible": true,
+      "codes": {
+        "bugs": "The other component is where bugs for this one are filed.",
+        "consumer": "This component consumes the other one.",
+        "input": "This component takes input from the other one."
+      }
+    },
+    "role_type": {
+      "summary": "A role a person holds on a team, team group, pillar or organization.",
+      "description": "The role named in a role declaration. One person can hold several roles on the same entity. The codes match orglib's AllowedRoleTypes.\n",
+      "owner": "cyborg",
+      "stability": "experimental",
+      "since": "0.2.0",
+      "deprecated": null,
+      "extensible": true,
+      "codes": {
+        "advisory": "Advises the entity without being part of its delivery.",
+        "architect": "Architect for the entity.",
+        "docs_content_strategist": "Documentation content strategist for the entity.",
+        "docs_program_manager": "Documentation program manager for the entity.",
+        "docs_writers": "Technical writer for the entity.",
+        "engineering": "Engineer on the entity. People without another role count as engineering.",
+        "manager": "People manager of the entity.",
+        "product_experience": "Product experience contact for the entity.",
+        "product_manager": "Product manager for the entity.",
+        "program_manager": "Program manager for the entity.",
+        "qe": "Quality engineer on the entity.",
+        "quality_staff_engineer": "Staff engineer for quality on the entity.",
+        "staff_engineer": "Staff engineer for the entity.",
+        "team_lead": "Technical lead of the entity."
+      }
+    }
+  },
+  "records": {
+    "context_item": {
+      "summary": "One authoritative document that applies to an entity.",
+      "description": "An item of resolved context. Context resolves from the root down, so an entity's resolved context holds its ancestors' documents and its own, with superseded types removed.\n",
+      "owner": "cyborg",
+      "stability": "experimental",
+      "since": "0.2.0",
+      "deprecated": null,
+      "fields": {
+        "description": {
+          "type": "text",
+          "summary": "What the document covers.",
+          "optional": true,
+          "privacy": "personal",
+          "variants": [
+            "full"
+          ],
+          "filterable": false,
+          "orderable": false
+        },
+        "inheritance": {
+          "type": "code:inheritance_mode",
+          "summary": "How the document interacts with inherited context.",
+          "optional": false,
+          "privacy": null,
+          "variants": [
+            "full",
+            "pii_free"
+          ],
+          "filterable": false,
+          "orderable": false
+        },
+        "name": {
+          "type": "string",
+          "summary": "Human-readable name of the document.",
+          "optional": false,
+          "privacy": null,
+          "variants": [
+            "full",
+            "pii_free"
+          ],
+          "filterable": false,
+          "orderable": false
+        },
+        "owner": {
+          "type": "string",
+          "summary": "Who maintains the document, as a configuration path or a Rover group name.",
+          "optional": true,
+          "privacy": null,
+          "variants": [
+            "full",
+            "pii_free"
+          ],
+          "filterable": false,
+          "orderable": false
+        },
+        "source": {
+          "type": "id",
+          "summary": "ID of the entity that declares the document.",
+          "optional": false,
+          "privacy": null,
+          "variants": [
+            "full",
+            "pii_free"
+          ],
+          "filterable": false,
+          "orderable": false
+        },
+        "types": {
+          "type": "list[code:context_type]",
+          "summary": "What the document is about.",
+          "optional": false,
+          "privacy": null,
+          "variants": [
+            "full",
+            "pii_free"
+          ],
+          "filterable": false,
+          "orderable": false
+        },
+        "url": {
+          "type": "url",
+          "summary": "Where the document lives.",
+          "optional": true,
+          "privacy": null,
+          "variants": [
+            "full",
+            "pii_free"
+          ],
+          "filterable": false,
+          "orderable": false
+        }
+      }
+    }
+  },
+  "entity_types": {
+    "bot": {
+      "summary": "An automation account on GitHub.",
+      "description": "A GitHub account that acts for a system rather than a person, keyed by numeric GitHub ID. Its login is an alias with history, because logins can be renamed and reused.\n",
+      "owner": "cyborg",
+      "stability": "experimental",
+      "since": "0.2.0",
+      "deprecated": null,
+      "privacy": "organizational",
+      "variants": [
+        "full",
+        "pii_free"
+      ],
+      "namespace": "gh",
+      "names_unique": false,
+      "dataset": "people",
+      "depends_on": [
+        "git",
+        "github"
+      ],
+      "aliases": [
+        "github_login"
+      ],
+      "attributes": {
+        "display_name": {
+          "type": "string",
+          "summary": "The name shown for the account, usually its login.",
+          "optional": false,
+          "privacy": "organizational",
+          "variants": [
+            "full",
+            "pii_free"
+          ],
+          "filterable": true,
+          "orderable": false
+        }
+      }
+    },
+    "component": {
+      "summary": "A component, such as a system, API, product, website or cloud service.",
+      "description": "A self-contained unit that teams own and that links to other components. Ownership comes from the owns relation, never from a link between components.\n",
+      "owner": "cyborg",
+      "stability": "experimental",
+      "since": "0.2.0",
+      "deprecated": null,
+      "privacy": "organizational",
+      "variants": [
+        "full",
+        "pii_free"
+      ],
+      "namespace": "id",
+      "names_unique": true,
+      "dataset": "components",
+      "depends_on": [
+        "git"
+      ],
+      "aliases": [],
+      "attributes": {
+        "description": {
+          "type": "text",
+          "summary": "What the component does.",
+          "optional": true,
+          "privacy": "personal",
+          "variants": [
+            "full"
+          ],
+          "filterable": false,
+          "orderable": false
+        },
+        "kind": {
+          "type": "code:component_kind",
+          "summary": "What kind of component it is.",
+          "optional": false,
+          "privacy": "organizational",
+          "variants": [
+            "full",
+            "pii_free"
+          ],
+          "filterable": true,
+          "orderable": false
+        },
+        "name": {
+          "type": "string",
+          "summary": "The component name. Names are unique among components.",
+          "optional": false,
+          "privacy": "organizational",
+          "variants": [
+            "full",
+            "pii_free"
+          ],
+          "filterable": true,
+          "orderable": true
+        }
+      }
+    },
+    "employee": {
+      "summary": "A person in LDAP.",
+      "description": "Anyone with an LDAP entry, keyed by UID, whatever their employment type. Display names are not unique, so a name lookup returns a list. GitHub logins, emails and Slack IDs are aliases with history.\n",
+      "owner": "cyborg",
+      "stability": "experimental",
+      "since": "0.2.0",
+      "deprecated": null,
+      "privacy": "personal",
+      "variants": [
+        "full"
+      ],
+      "namespace": "ldap",
+      "names_unique": false,
+      "dataset": "people",
+      "depends_on": [
+        "ldap"
+      ],
+      "aliases": [
+        "github_login",
+        "email",
+        "slack_id"
+      ],
+      "attributes": {
+        "display_name": {
+          "type": "string",
+          "summary": "The name shown for the person.",
+          "optional": false,
+          "privacy": "personal",
+          "variants": [
+            "full"
+          ],
+          "filterable": true,
+          "orderable": true
+        },
+        "job_title": {
+          "type": "string",
+          "summary": "The person's job title in LDAP.",
+          "optional": true,
+          "privacy": "personal",
+          "variants": [
+            "full"
+          ],
+          "filterable": true,
+          "orderable": false
+        }
+      }
+    },
+    "external": {
+      "summary": "An external collaborator on GitHub.",
+      "description": "A person outside the company who collaborates through GitHub, keyed by numeric GitHub ID. Their login is an alias with history, because logins can be renamed and reused.\n",
+      "owner": "cyborg",
+      "stability": "experimental",
+      "since": "0.2.0",
+      "deprecated": null,
+      "privacy": "personal",
+      "variants": [
+        "full"
+      ],
+      "namespace": "gh",
+      "names_unique": false,
+      "dataset": "people",
+      "depends_on": [
+        "git",
+        "github"
+      ],
+      "aliases": [
+        "github_login",
+        "email"
+      ],
+      "attributes": {
+        "display_name": {
+          "type": "string",
+          "summary": "The name shown for the collaborator, usually their login.",
+          "optional": false,
+          "privacy": "personal",
+          "variants": [
+            "full"
+          ],
+          "filterable": true,
+          "orderable": false
+        }
+      }
+    },
+    "jira_component": {
+      "summary": "A component within a Jira project.",
+      "description": "A Jira component that teams map to, keyed by its project key and component name, for example jira:WIDGET/API. Component names repeat across projects, so only the ID is unique.\n",
+      "owner": "cyborg",
+      "stability": "experimental",
+      "since": "0.2.0",
+      "deprecated": null,
+      "privacy": "organizational",
+      "variants": [
+        "full",
+        "pii_free"
+      ],
+      "namespace": "jira",
+      "names_unique": false,
+      "dataset": "core",
+      "depends_on": [
+        "git"
+      ],
+      "aliases": [],
+      "attributes": {
+        "name": {
+          "type": "string",
+          "summary": "The Jira component name.",
+          "optional": false,
+          "privacy": "organizational",
+          "variants": [
+            "full",
+            "pii_free"
+          ],
+          "filterable": true,
+          "orderable": true
+        },
+        "project_key": {
+          "type": "string",
+          "summary": "The key of the Jira project the component belongs to.",
+          "optional": false,
+          "privacy": "organizational",
+          "variants": [
+            "full",
+            "pii_free"
+          ],
+          "filterable": true,
+          "orderable": false
+        }
+      }
+    },
+    "jira_project": {
+      "summary": "A Jira project.",
+      "description": "A Jira project that teams map to, keyed by its project key, for example jira:WIDGET.\n",
+      "owner": "cyborg",
+      "stability": "experimental",
+      "since": "0.2.0",
+      "deprecated": null,
+      "privacy": "organizational",
+      "variants": [
+        "full",
+        "pii_free"
+      ],
+      "namespace": "jira",
+      "names_unique": true,
+      "dataset": "core",
+      "depends_on": [
+        "git"
+      ],
+      "aliases": [],
+      "attributes": {
+        "key": {
+          "type": "string",
+          "summary": "The Jira project key.",
+          "optional": false,
+          "privacy": "organizational",
+          "variants": [
+            "full",
+            "pii_free"
+          ],
+          "filterable": true,
+          "orderable": true
+        }
+      }
+    },
+    "org": {
+      "summary": "An organization, the root of a hierarchy.",
+      "description": "Organizations have no parent. Pillars, team groups and teams sit below them through parent links.\n",
+      "owner": "cyborg",
+      "stability": "experimental",
+      "since": "0.2.0",
+      "deprecated": null,
+      "privacy": "organizational",
+      "variants": [
+        "full",
+        "pii_free"
+      ],
+      "namespace": "id",
+      "names_unique": true,
+      "dataset": "core",
+      "depends_on": [
+        "git"
+      ],
+      "aliases": [],
+      "attributes": {
+        "description": {
+          "type": "text",
+          "summary": "What the entity does.",
+          "optional": true,
+          "privacy": "personal",
+          "variants": [
+            "full"
+          ],
+          "filterable": false,
+          "orderable": false
+        },
+        "name": {
+          "type": "string",
+          "summary": "The display name. Names are unique within the type.",
+          "optional": false,
+          "privacy": "organizational",
+          "variants": [
+            "full",
+            "pii_free"
+          ],
+          "filterable": true,
+          "orderable": true
+        },
+        "resolved_context": {
+          "type": "list[record:context_item]",
+          "summary": "Every context document that applies, from the root down, with superseded types removed.",
+          "optional": false,
+          "privacy": "organizational",
+          "variants": [
+            "full",
+            "pii_free"
+          ],
+          "filterable": false,
+          "orderable": false
+        }
+      }
+    },
+    "pillar": {
+      "summary": "A pillar, a large area within an organization.",
+      "description": "A pillar names an organization as its parent, and team groups or teams sit below it.\n",
+      "owner": "cyborg",
+      "stability": "experimental",
+      "since": "0.2.0",
+      "deprecated": null,
+      "privacy": "organizational",
+      "variants": [
+        "full",
+        "pii_free"
+      ],
+      "namespace": "id",
+      "names_unique": true,
+      "dataset": "core",
+      "depends_on": [
+        "git"
+      ],
+      "aliases": [],
+      "attributes": {
+        "description": {
+          "type": "text",
+          "summary": "What the entity does.",
+          "optional": true,
+          "privacy": "personal",
+          "variants": [
+            "full"
+          ],
+          "filterable": false,
+          "orderable": false
+        },
+        "name": {
+          "type": "string",
+          "summary": "The display name. Names are unique within the type.",
+          "optional": false,
+          "privacy": "organizational",
+          "variants": [
+            "full",
+            "pii_free"
+          ],
+          "filterable": true,
+          "orderable": true
+        },
+        "resolved_context": {
+          "type": "list[record:context_item]",
+          "summary": "Every context document that applies, from the root down, with superseded types removed.",
+          "optional": false,
+          "privacy": "organizational",
+          "variants": [
+            "full",
+            "pii_free"
+          ],
+          "filterable": false,
+          "orderable": false
+        }
+      }
+    },
+    "team": {
+      "summary": "A team of people that works together.",
+      "description": "A team names a team group, a pillar or an organization as its parent. Its members come from its People stanza and its role declarations.\n",
+      "owner": "cyborg",
+      "stability": "experimental",
+      "since": "0.2.0",
+      "deprecated": null,
+      "privacy": "organizational",
+      "variants": [
+        "full",
+        "pii_free"
+      ],
+      "namespace": "id",
+      "names_unique": true,
+      "dataset": "core",
+      "depends_on": [
+        "git"
+      ],
+      "aliases": [],
+      "attributes": {
+        "description": {
+          "type": "text",
+          "summary": "What the entity does.",
+          "optional": true,
+          "privacy": "personal",
+          "variants": [
+            "full"
+          ],
+          "filterable": false,
+          "orderable": false
+        },
+        "name": {
+          "type": "string",
+          "summary": "The display name. Names are unique within the type.",
+          "optional": false,
+          "privacy": "organizational",
+          "variants": [
+            "full",
+            "pii_free"
+          ],
+          "filterable": true,
+          "orderable": true
+        },
+        "resolved_context": {
+          "type": "list[record:context_item]",
+          "summary": "Every context document that applies, from the root down, with superseded types removed.",
+          "optional": false,
+          "privacy": "organizational",
+          "variants": [
+            "full",
+            "pii_free"
+          ],
+          "filterable": false,
+          "orderable": false
+        }
+      }
+    },
+    "team_group": {
+      "summary": "A team group, a set of related teams.",
+      "description": "A team group names a pillar or an organization as its parent, and teams sit below it.\n",
+      "owner": "cyborg",
+      "stability": "experimental",
+      "since": "0.2.0",
+      "deprecated": null,
+      "privacy": "organizational",
+      "variants": [
+        "full",
+        "pii_free"
+      ],
+      "namespace": "id",
+      "names_unique": true,
+      "dataset": "core",
+      "depends_on": [
+        "git"
+      ],
+      "aliases": [],
+      "attributes": {
+        "description": {
+          "type": "text",
+          "summary": "What the entity does.",
+          "optional": true,
+          "privacy": "personal",
+          "variants": [
+            "full"
+          ],
+          "filterable": false,
+          "orderable": false
+        },
+        "name": {
+          "type": "string",
+          "summary": "The display name. Names are unique within the type.",
+          "optional": false,
+          "privacy": "organizational",
+          "variants": [
+            "full",
+            "pii_free"
+          ],
+          "filterable": true,
+          "orderable": true
+        },
+        "resolved_context": {
+          "type": "list[record:context_item]",
+          "summary": "Every context document that applies, from the root down, with superseded types removed.",
+          "optional": false,
+          "privacy": "organizational",
+          "variants": [
+            "full",
+            "pii_free"
+          ],
+          "filterable": false,
+          "orderable": false
+        }
+      }
+    }
+  },
+  "relations": {
+    "ancestor": {
+      "summary": "Every organizational unit above an entity, up to its organization.",
+      "description": "The transitive closure of parent. The inverse, descendant, lists every entity below an organizational unit. Readers derive it from the parent assignments.\n",
+      "owner": "cyborg",
+      "stability": "experimental",
+      "since": "0.2.0",
+      "deprecated": null,
+      "privacy": "organizational",
+      "variants": [
+        "full",
+        "pii_free"
+      ],
+      "sources": [
+        "team",
+        "team_group",
+        "pillar"
+      ],
+      "targets": [
+        "team_group",
+        "pillar",
+        "org"
+      ],
+      "inverse": "descendant",
+      "multiplicity": "many",
+      "instance_key": [],
+      "validity": false,
+      "dataset": null,
+      "depends_on": [
+        "git"
+      ],
+      "derivation": {
+        "union": null,
+        "closure": "parent"
+      },
+      "attributes": {}
+    },
+    "effective_member": {
+      "summary": "A principal who belongs to an entity through its People stanza or a role.",
+      "description": "The union of people_member and role_holder, one result per principal. Readers derive it from those assignments.\n",
+      "owner": "cyborg",
+      "stability": "experimental",
+      "since": "0.2.0",
+      "deprecated": null,
+      "privacy": "personal",
+      "variants": [
+        "full"
+      ],
+      "sources": [
+        "org",
+        "pillar",
+        "team_group",
+        "team"
+      ],
+      "targets": [
+        "employee",
+        "bot",
+        "external"
+      ],
+      "inverse": "effective_member_of",
+      "multiplicity": "many",
+      "instance_key": [],
+      "validity": false,
+      "dataset": null,
+      "depends_on": [
+        "git",
+        "github",
+        "ldap"
+      ],
+      "derivation": {
+        "union": [
+          "people_member",
+          "role_holder"
+        ],
+        "closure": null
+      },
+      "attributes": {}
+    },
+    "jira_mapping": {
+      "summary": "A Jira project or component an organizational unit uses.",
+      "description": "A mapping to a whole Jira project or to one of its components, with the purposes the unit uses it for, such as its main project or where bugs are filed.\n",
+      "owner": "cyborg",
+      "stability": "experimental",
+      "since": "0.2.0",
+      "deprecated": null,
+      "privacy": "organizational",
+      "variants": [
+        "full",
+        "pii_free"
+      ],
+      "sources": [
+        "org",
+        "pillar",
+        "team_group",
+        "team"
+      ],
+      "targets": [
+        "jira_project",
+        "jira_component"
+      ],
+      "inverse": "mapped_by",
+      "multiplicity": "many",
+      "instance_key": [],
+      "validity": false,
+      "dataset": "core",
+      "depends_on": [
+        "git"
+      ],
+      "derivation": null,
+      "attributes": {
+        "types": {
+          "type": "list[code:jira_type]",
+          "summary": "What the unit uses the Jira project or component for.",
+          "optional": false,
+          "privacy": "organizational",
+          "variants": [
+            "full",
+            "pii_free"
+          ],
+          "filterable": true,
+          "orderable": false
+        }
+      }
+    },
+    "owns": {
+      "summary": "A component an organizational unit owns.",
+      "description": "Declared through the unit's component roles. A component can have several owners or none, and a link between components never confers ownership.\n",
+      "owner": "cyborg",
+      "stability": "experimental",
+      "since": "0.2.0",
+      "deprecated": null,
+      "privacy": "organizational",
+      "variants": [
+        "full",
+        "pii_free"
+      ],
+      "sources": [
+        "org",
+        "pillar",
+        "team_group",
+        "team"
+      ],
+      "targets": [
+        "component"
+      ],
+      "inverse": "owned_by",
+      "multiplicity": "many",
+      "instance_key": [],
+      "validity": false,
+      "dataset": "components",
+      "depends_on": [
+        "git"
+      ],
+      "derivation": null,
+      "attributes": {}
+    },
+    "parent": {
+      "summary": "The organizational unit directly above an entity.",
+      "description": "A team, team group or pillar names one parent. Organizations are roots and have none. The inverse lists the entities directly below.\n",
+      "owner": "cyborg",
+      "stability": "experimental",
+      "since": "0.2.0",
+      "deprecated": null,
+      "privacy": "organizational",
+      "variants": [
+        "full",
+        "pii_free"
+      ],
+      "sources": [
+        "team",
+        "team_group",
+        "pillar"
+      ],
+      "targets": [
+        "team_group",
+        "pillar",
+        "org"
+      ],
+      "inverse": "children",
+      "multiplicity": "one",
+      "instance_key": [],
+      "validity": false,
+      "dataset": "core",
+      "depends_on": [
+        "git"
+      ],
+      "derivation": null,
+      "attributes": {}
+    },
+    "people_member": {
+      "summary": "A principal listed in an entity's People stanza.",
+      "description": "The result of the People stanza: direct IDs and selects, minus the exclusion. A role never adds someone here. Bots and external collaborators appear through references to their identity files.\n",
+      "owner": "cyborg",
+      "stability": "experimental",
+      "since": "0.2.0",
+      "deprecated": null,
+      "privacy": "personal",
+      "variants": [
+        "full"
+      ],
+      "sources": [
+        "org",
+        "pillar",
+        "team_group",
+        "team"
+      ],
+      "targets": [
+        "employee",
+        "bot",
+        "external"
+      ],
+      "inverse": "people_member_of",
+      "multiplicity": "many",
+      "instance_key": [],
+      "validity": false,
+      "dataset": "people",
+      "depends_on": [
+        "git",
+        "github",
+        "ldap"
+      ],
+      "derivation": null,
+      "attributes": {}
+    },
+    "related_component": {
+      "summary": "A component another component links to.",
+      "description": "A typed link between two components, such as an input or a bugs component. A link confers no ownership of either component.\n",
+      "owner": "cyborg",
+      "stability": "experimental",
+      "since": "0.2.0",
+      "deprecated": null,
+      "privacy": "organizational",
+      "variants": [
+        "full",
+        "pii_free"
+      ],
+      "sources": [
+        "component"
+      ],
+      "targets": [
+        "component"
+      ],
+      "inverse": "related_by",
+      "multiplicity": "many",
+      "instance_key": [],
+      "validity": false,
+      "dataset": "components",
+      "depends_on": [
+        "git"
+      ],
+      "derivation": null,
+      "attributes": {
+        "types": {
+          "type": "list[code:related_component_type]",
+          "summary": "How the components relate.",
+          "optional": false,
+          "privacy": "organizational",
+          "variants": [
+            "full",
+            "pii_free"
+          ],
+          "filterable": true,
+          "orderable": false
+        }
+      }
+    },
+    "role_holder": {
+      "summary": "A person who holds a declared role on an entity.",
+      "description": "One assignment per entity, person and role type. A person who holds two roles on the same entity has two assignments. The same role declared twice is one assignment that keeps every description and source. The People exclusion does not remove a role.\n",
+      "owner": "cyborg",
+      "stability": "experimental",
+      "since": "0.2.0",
+      "deprecated": null,
+      "privacy": "personal",
+      "variants": [
+        "full"
+      ],
+      "sources": [
+        "org",
+        "pillar",
+        "team_group",
+        "team"
+      ],
+      "targets": [
+        "employee"
+      ],
+      "inverse": "holds_role_on",
+      "multiplicity": "many",
+      "instance_key": [
+        "role"
+      ],
+      "validity": false,
+      "dataset": "people",
+      "depends_on": [
+        "git",
+        "ldap"
+      ],
+      "derivation": null,
+      "attributes": {
+        "descriptions": {
+          "type": "list[text]",
+          "summary": "The descriptions of every declaration of this role.",
+          "optional": true,
+          "privacy": "personal",
+          "variants": [
+            "full"
+          ],
+          "filterable": false,
+          "orderable": false
+        },
+        "role": {
+          "type": "code:role_type",
+          "summary": "The role held.",
+          "optional": false,
+          "privacy": "personal",
+          "variants": [
+            "full"
+          ],
+          "filterable": true,
+          "orderable": false
+        }
+      }
+    }
+  }
+}

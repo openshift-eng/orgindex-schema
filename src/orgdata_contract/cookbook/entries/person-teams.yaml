@@ -26,6 +26,10 @@ answers:
     ids: ["id:team-beta", "id:team-eng-everyone"]
   - revision: b
     ids: ["id:team-alpha", "id:team-beta", "id:team-eng-everyone"]
+  - revision: a
+    variant: pii_free
+    error: REDACTED
 why: >
   Bob belongs to Beta, reaches Engineering Everyone through its recursive select, and joins Alpha
   by role in revision B. Alpha Watchers copies Alpha's People only, so it never includes him.
+  The PII-free variant withholds memberships, so it answers REDACTED.

@@ -1,0 +1,67 @@
+{
+  "publication_id": "shared-org-a",
+  "created_at": "2026-09-30T12:00:00Z",
+  "variant": "full",
+  "registry_version": "0.2.0",
+  "primitive_version": 1,
+  "producer_version": "fixture",
+  "digest_rules": 1,
+  "publication_digest": "9ae0008918b051bfaec775d30d5e88ba0f337855a295991bf760ba3ac25b38ea",
+  "descriptor": {
+    "path": "descriptor.json",
+    "sha256": "a620f9998a58b7b9fc2b5b377b8d5e58e881f8157e554ffe778fa8238537c6fd",
+    "size": 37694
+  },
+  "sources": [
+    {
+      "source": "git",
+      "instance": "shared_org fixture",
+      "revision": "a",
+      "observed_at": "2026-09-30T12:00:00Z",
+      "complete": true
+    },
+    {
+      "source": "ldap",
+      "instance": "fake directory",
+      "revision": null,
+      "observed_at": "2026-09-30T12:00:00Z",
+      "complete": true
+    },
+    {
+      "source": "github",
+      "instance": "fake GitHub accounts",
+      "revision": null,
+      "observed_at": "2026-09-30T12:00:00Z",
+      "complete": true
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "components.jsonl",
+      "sha256": "b647d34f4edfa18b42484793335200747c5b6cbc60c6998d656838b37309ea1e",
+      "size": 1029,
+      "dataset": "components",
+      "encoding": "jsonl",
+      "records": 7,
+      "semantic_digest": "16cec7723dc89f9e5f9f8b6f6d3f20daa079a4d3ffacbc191871fcf8eb10e8e2"
+    },
+    {
+      "path": "core.jsonl",
+      "sha256": "e1bc5d467133ac05ef9a0532c3459436a57227d31f202f628eca26a73031fe2e",
+      "size": 4024,
+      "dataset": "core",
+      "encoding": "jsonl",
+      "records": 16,
+      "semantic_digest": "dcc6acedce95be47afe891b64a6ab44cac41ad6888e650c67f9f54feb6fb72fe"
+    },
+    {
+      "path": "people.jsonl",
+      "sha256": "7fa90dc4236393262e2f9871d53fdf4b85aecb6e098d3ff12dee086bb818406b",
+      "size": 2560,
+      "dataset": "people",
+      "encoding": "jsonl",
+      "records": 28,
+      "semantic_digest": "8f966320ba7aa390ee6742584ebd16338cc17464b3075f2009bb738ae0a80978"
+    }
+  ]
+}

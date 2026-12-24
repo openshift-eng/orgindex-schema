@@ -11,6 +11,7 @@ employee:
   namespace: ldap
   names_unique: false
   dataset: people
+  depends_on: [ldap]
   aliases: [github_login, email, slack_id]
   attributes:
     display_name: {type: string, summary: The name shown for the person., filterable: true, orderable: true}

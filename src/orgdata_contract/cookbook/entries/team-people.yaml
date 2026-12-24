@@ -25,6 +25,10 @@ answers:
     ids: ["ldap:alice"]
   - revision: b
     ids: ["ldap:alice"]
+  - revision: a
+    variant: pii_free
+    error: REDACTED
 why: >
   Alice passes the CEL filter on alpha-eng and Carol does not. Bob's manager role in revision B
-  makes him an effective member, never a People member.
+  makes him an effective member, never a People member. The PII-free variant withholds People
+  membership, so it answers REDACTED instead of an empty list.

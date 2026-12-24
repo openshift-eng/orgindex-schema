@@ -10,6 +10,7 @@ jira_component:
   namespace: jira
   names_unique: false
   dataset: core
+  depends_on: [git]
   attributes:
     project_key: {type: string, summary: The key of the Jira project the component belongs to., filterable: true}
     name: {type: string, summary: The Jira component name., filterable: true, orderable: true}

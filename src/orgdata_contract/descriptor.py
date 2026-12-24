@@ -141,6 +141,7 @@ class EntityType(Lifecycle):
     namespace: str
     names_unique: bool
     dataset: str
+    depends_on: tuple[str, ...] = Field(description="Data sources the entities are resolved from")
     aliases: tuple[str, ...]
     attributes: dict[str, Attribute]
 
@@ -160,6 +161,9 @@ class Relation(Lifecycle):
     instance_key: tuple[str, ...]
     validity: bool
     dataset: str | None
+    depends_on: tuple[str, ...] = Field(
+        description="Data sources the assignments are resolved from, the union of its inputs' for a derived relation"
+    )
     derivation: Derivation | None
     attributes: dict[str, Attribute]
 

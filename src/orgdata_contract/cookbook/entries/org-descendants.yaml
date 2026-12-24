@@ -25,6 +25,9 @@ answers:
     ids: ["id:team-alpha", "id:team-beta", "id:team-gamma"]
   - revision: move
     ids: ["id:team-alpha", "id:team-beta"]
+  - revision: a
+    variant: pii_free
+    ids: ["id:team-alpha", "id:team-beta", "id:team-gamma"]
 why: >
   Alpha, Beta and Gamma name Engineering as their parent. Gamma moves to Platform in the move
-  revision.
+  revision. The hierarchy is organizational, so the PII-free variant gives the same answer.

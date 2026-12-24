@@ -125,6 +125,20 @@
         "work_tracking_process": "How work is tracked, categorized, and managed in the system of record. Includes issue type conventions, field requirements, and workflow expectations."
       }
     },
+    "data_source": {
+      "summary": "A system the producer reads organizational facts from.",
+      "description": "Every publication records an observation of each data source it read: which instance, the observed revision, when, and whether the read was complete. Each entity type and relation lists the data sources it depends on, so a reader knows which answers an incomplete read affects and which it leaves intact.\n",
+      "owner": "cyborg",
+      "stability": "experimental",
+      "since": "0.2.0",
+      "deprecated": null,
+      "extensible": true,
+      "codes": {
+        "git": "The organization's configuration repository at one revision.",
+        "github": "GitHub account lookups, such as the numeric account ID behind a login.",
+        "ldap": "The corporate directory, for people, groups and their attributes."
+      }
+    },
     "inheritance_mode": {
       "summary": "How a context document interacts with context inherited from above.",
       "description": "An additive document joins the inherited ones. A superseding document removes only the overlapping context types from inherited documents, which keep their other types.\n",
@@ -302,6 +316,10 @@
       "namespace": "gh",
       "names_unique": false,
       "dataset": "people",
+      "depends_on": [
+        "git",
+        "github"
+      ],
       "aliases": [
         "github_login"
       ],
@@ -335,6 +353,9 @@
       "namespace": "id",
       "names_unique": true,
       "dataset": "components",
+      "depends_on": [
+        "git"
+      ],
       "aliases": [],
       "attributes": {
         "description": {
@@ -388,6 +409,9 @@
       "namespace": "ldap",
       "names_unique": false,
       "dataset": "people",
+      "depends_on": [
+        "ldap"
+      ],
       "aliases": [
         "github_login",
         "email",
@@ -432,6 +456,10 @@
       "namespace": "gh",
       "names_unique": false,
       "dataset": "people",
+      "depends_on": [
+        "git",
+        "github"
+      ],
       "aliases": [
         "github_login",
         "email"
@@ -465,6 +493,9 @@
       "namespace": "jira",
       "names_unique": false,
       "dataset": "core",
+      "depends_on": [
+        "git"
+      ],
       "aliases": [],
       "attributes": {
         "name": {
@@ -508,6 +539,9 @@
       "namespace": "jira",
       "names_unique": true,
       "dataset": "core",
+      "depends_on": [
+        "git"
+      ],
       "aliases": [],
       "attributes": {
         "key": {
@@ -539,6 +573,9 @@
       "namespace": "id",
       "names_unique": true,
       "dataset": "core",
+      "depends_on": [
+        "git"
+      ],
       "aliases": [],
       "attributes": {
         "description": {
@@ -593,6 +630,9 @@
       "namespace": "id",
       "names_unique": true,
       "dataset": "core",
+      "depends_on": [
+        "git"
+      ],
       "aliases": [],
       "attributes": {
         "description": {
@@ -647,6 +687,9 @@
       "namespace": "id",
       "names_unique": true,
       "dataset": "core",
+      "depends_on": [
+        "git"
+      ],
       "aliases": [],
       "attributes": {
         "description": {
@@ -701,6 +744,9 @@
       "namespace": "id",
       "names_unique": true,
       "dataset": "core",
+      "depends_on": [
+        "git"
+      ],
       "aliases": [],
       "attributes": {
         "description": {
@@ -769,6 +815,9 @@
       "instance_key": [],
       "validity": false,
       "dataset": null,
+      "depends_on": [
+        "git"
+      ],
       "derivation": {
         "union": null,
         "closure": "parent"
@@ -802,6 +851,11 @@
       "instance_key": [],
       "validity": false,
       "dataset": null,
+      "depends_on": [
+        "git",
+        "github",
+        "ldap"
+      ],
       "derivation": {
         "union": [
           "people_member",
@@ -838,6 +892,9 @@
       "instance_key": [],
       "validity": false,
       "dataset": "core",
+      "depends_on": [
+        "git"
+      ],
       "derivation": null,
       "attributes": {
         "types": {
@@ -880,6 +937,9 @@
       "instance_key": [],
       "validity": false,
       "dataset": "components",
+      "depends_on": [
+        "git"
+      ],
       "derivation": null,
       "attributes": {}
     },
@@ -910,6 +970,9 @@
       "instance_key": [],
       "validity": false,
       "dataset": "core",
+      "depends_on": [
+        "git"
+      ],
       "derivation": null,
       "attributes": {}
     },
@@ -940,6 +1003,11 @@
       "instance_key": [],
       "validity": false,
       "dataset": "people",
+      "depends_on": [
+        "git",
+        "github",
+        "ldap"
+      ],
       "derivation": null,
       "attributes": {}
     },
@@ -966,6 +1034,9 @@
       "instance_key": [],
       "validity": false,
       "dataset": "components",
+      "depends_on": [
+        "git"
+      ],
       "derivation": null,
       "attributes": {
         "types": {
@@ -1009,6 +1080,10 @@
       ],
       "validity": false,
       "dataset": "people",
+      "depends_on": [
+        "git",
+        "ldap"
+      ],
       "derivation": null,
       "attributes": {
         "descriptions": {
