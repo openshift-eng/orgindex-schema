@@ -1,7 +1,7 @@
 {
   "$defs": {
     "ComponentEntry": {
-      "description": "Components are not identity-mapped, so they carry no ``stable_id``/``parent_id``.",
+      "description": "Components are not identity-mapped, so they carry no ``stable_id``/``parent_id``.\n\nFor ``component.type.name == \"cloud_service\"``, ``name`` is the exact\n``service-name`` account tag value. Use it as the key in both\n``lookups.components`` and ``indexes.component_ownership``. An unowned\nservice has a component entry but no ownership entry.",
       "properties": {
         "component": {
           "anyOf": [
@@ -211,6 +211,172 @@
       "title": "ContextItemInfo",
       "type": "object"
     },
+    "CoverageIndex": {
+      "properties": {
+        "teams": {
+          "items": {
+            "$ref": "#/$defs/CoverageTeam"
+          },
+          "title": "Teams",
+          "type": "array"
+        },
+        "version": {
+          "const": 1,
+          "default": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "teams"
+      ],
+      "title": "CoverageIndex",
+      "type": "object"
+    },
+    "CoverageTeam": {
+      "properties": {
+        "entries": {
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/PersonCoverage"
+              },
+              {
+                "$ref": "#/$defs/DelegatedCoverage"
+              }
+            ]
+          },
+          "title": "Entries",
+          "type": "array"
+        },
+        "managers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Managers",
+          "type": "array"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "reviewed": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Verified review date for the current assignments, in UTC.",
+          "title": "Reviewed"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "name",
+        "source",
+        "managers",
+        "reviewed",
+        "entries"
+      ],
+      "title": "CoverageTeam",
+      "type": "object"
+    },
+    "CoverageType": {
+      "enum": [
+        "product",
+        "technology",
+        "area",
+        "activity",
+        "customer"
+      ],
+      "title": "CoverageType",
+      "type": "string"
+    },
+    "DelegatedCoverage": {
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "owner"
+            ]
+          },
+          {
+            "required": [
+              "backup"
+            ]
+          }
+        ]
+      },
+      "properties": {
+        "aliases": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "area": {
+          "minLength": 1,
+          "title": "Area",
+          "type": "string"
+        },
+        "ends_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Last active day of the assignment, inclusive.",
+          "title": "Ends On"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "team": {
+          "description": "Org config path of the direct child handling this area.",
+          "minLength": 1,
+          "title": "Team",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/CoverageType"
+        }
+      },
+      "required": [
+        "area",
+        "type",
+        "team"
+      ],
+      "title": "DelegatedCoverage",
+      "type": "object"
+    },
     "EmailInfo": {
       "properties": {
         "address": {
@@ -293,6 +459,18 @@
           },
           "title": "Possible Github Ids",
           "type": "array"
+        },
+        "rhat_geo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rhat Geo"
         },
         "slack_uid": {
           "anyOf": [
@@ -568,6 +746,18 @@
           "title": "Component Ownership",
           "type": "object"
         },
+        "coverage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CoverageIndex"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Internal ownership coverage, omitted from PII-free indexes."
+        },
         "github_id_mappings": {
           "$ref": "#/$defs/GitHubIdMappings"
         },
@@ -768,7 +958,7 @@
           "type": "boolean"
         },
         "schema_version": {
-          "default": "0.1.0",
+          "default": "0.1.1",
           "title": "Schema Version",
           "type": "string"
         },
@@ -807,6 +997,82 @@
         }
       },
       "title": "ParentRef",
+      "type": "object"
+    },
+    "PersonCoverage": {
+      "not": {
+        "required": [
+          "team"
+        ]
+      },
+      "properties": {
+        "aliases": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "area": {
+          "minLength": 1,
+          "title": "Area",
+          "type": "string"
+        },
+        "backup": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Backup"
+        },
+        "ends_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Last active day of the assignment, inclusive.",
+          "title": "Ends On"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "owner": {
+          "minLength": 1,
+          "title": "Owner",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/CoverageType"
+        }
+      },
+      "required": [
+        "area",
+        "type",
+        "owner"
+      ],
+      "title": "PersonCoverage",
       "type": "object"
     },
     "RelatedComponentInfo": {
